@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tactical Drone Command System</title>
+  <!-- Google Fonts for premium futuristic military HUD design -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Orbitron:wght@400;700;900&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Futuristic Background Grid & Hex Effect -->
+  <div class="tech-bg"></div>
+
+  <!-- Header Dashboard Bar -->
+  <header>
+    <div class="header-logo">
+      <span class="pulse-dot"></span>
+      <h1>TACTICAL SQUAD CONTROL</h1>
+    </div>
+    <div class="squad-status">
+      <div class="status-item">
+        <span class="label">SQUAD FREQ:</span>
+        <span class="value text-glow">866.4 MHz</span>
+      </div>
+      <div class="status-item">
+        <span class="label">MODE:</span>
+        <span id="connection-status" class="value badge warning">INITIALIZING</span>
+      </div>
+      <div class="status-item">
+        <span class="label">ACTIVE SENSORS:</span>
+        <span class="value text-glow">3/3 ONLINE</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="dashboard-grid">
+    
+    <!-- Left Column: Commands, Inputs, Actions -->
+    <section class="control-panel glass-panel">
+      <div class="panel-header">
+        <h2>COMMAND TRANSMITTER</h2>
+        <span class="panel-sub">LLM NATURAL LANGUAGE INTEGRATION</span>
+      </div>
+      
+      <div class="panel-body">
+        <!-- Natural Language Command Input -->
+        <div class="input-group">
+          <label for="command-input">SQUAD INSTRUCTION</label>
+          <textarea id="command-input" placeholder="Type tactical instructions, e.g.:
+- 'Sweep the area in a V formation'
+- 'Go to the bottom right in a line, then split into independent routes'
+- 'Regroup into a circle at the center of the grid'"></textarea>
+          <button id="btn-transmit" class="btn primary-btn btn-glow">TRANSMIT SQUAD INTENT</button>
+        </div>
+
+        <!-- Explanation Pane -->
+        <div class="explanation-pane">
+          <span class="label">LLM TACTICAL EVALUATION:</span>
+          <p id="tactical-explanation">Awaiting command input...</p>
+        </div>
+
+        <hr class="panel-divider">
+
+        <!-- Manual/Preset Formation Commands (Fallback) -->
+        <div class="presets-section">
+          <h3>MANUAL TASK OVERRIDES</h3>
+          <div class="preset-buttons">
+            <button class="btn preset-btn" data-action="WEDGE">Form Wedge</button>
+            <button class="btn preset-btn" data-action="LINE">Form Line</button>
+            <button class="btn preset-btn" data-action="COLUMN">Form Column</button>
+            <button class="btn preset-btn" data-action="CIRCLE">Form Circle</button>
+            <button class="btn preset-btn" data-action="SWEEP">Lawnmower Sweep</button>
+            <button class="btn preset-btn" data-action="SPLIT">Split Routes</button>
+            <button class="btn preset-btn" data-action="REGROUP">Regroup Center</button>
+          </div>
+          <button id="btn-abort" class="btn abort-btn btn-glow">HALT ALL OPERATIONS</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Visual Simulation & Telemetry HUD -->
+    <section class="visualizer-panel glass-panel">
+      <div class="visualizer-header">
+        <div class="panel-header">
+          <h2>TACTICAL COGNITIVE RADAR</h2>
+          <span class="panel-sub">REAL-TIME SQUAD POSITIONING SYSTEM</span>
+        </div>
+        <!-- Canvas Options -->
+        <div class="canvas-controls">
+          <label class="checkbox-container">
+            <input type="checkbox" id="chk-trails" checked>
+            <span class="checkmark"></span> Trails
+          </label>
+          <label class="checkbox-container">
+            <input type="checkbox" id="chk-grid" checked>
+            <span class="checkmark"></span> Grid Overlay
+          </label>
+        </div>
+      </div>
+      
+      <!-- Canvas Box -->
+      <div class="canvas-container">
+        <canvas id="sim-canvas" width="1000" height="600"></canvas>
+      </div>
+
+      <!-- Telemetry Table -->
+      <div class="telemetry-hud">
+        <div class="telemetry-table-container">
+          <table class="telemetry-table">
+            <thead>
+              <tr>
+                <th>DRONE ID</th>
+                <th>POSITION (X, Y)</th>
+                <th>VELOCITY (Vx, Vy)</th>
+                <th>BATTERY</th>
+                <th>STATUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr id="row-alpha">
+                <td><span class="indicator-led online"></span> Alpha</td>
+                <td class="pos-val">-</td>
+                <td class="vel-val">-</td>
+                <td class="bat-val">-</td>
+                <td class="stat-val">-</td>
+              </tr>
+              <tr id="row-beta">
+                <td><span class="indicator-led online"></span> Beta</td>
+                <td class="pos-val">-</td>
+                <td class="vel-val">-</td>
+                <td class="bat-val">-</td>
+                <td class="stat-val">-</td>
+              </tr>
+              <tr id="row-gamma">
+                <td><span class="indicator-led online"></span> Gamma</td>
+                <td class="pos-val">-</td>
+                <td class="vel-val">-</td>
+                <td class="bat-val">-</td>
+                <td class="stat-val">-</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Terminal / Console Logs Panel -->
+  <footer class="console-panel glass-panel">
+    <div class="panel-header">
+      <h2>TACTICAL COMMAND LOGS</h2>
+      <button id="btn-clear-logs" class="btn mini-btn">Clear Logs</button>
+    </div>
+    <div class="console-body" id="console-logs">
+      <div class="log-entry system">[SYSTEM] Interface loaded. Initializing systems...</div>
+    </div>
+  </footer>
+
+  <!-- External scripts -->
+  <script src="simulation.js"></script>
+  <script src="formations.js"></script>
+  <script src="executor.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
