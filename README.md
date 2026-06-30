@@ -1,4 +1,4 @@
-# Omokai Tactical Drone Formation Simulator
+# Tactical Drone Formation Simulator
 
 This project implements a web-based, interactive 2D simulation of a multi-agent drone squad controlled autonomously via natural language processing. The user can issue high-level instructions (e.g. "Sweep this area in a wedge", "Split routes and search", "Regroup"), which are interpreted by an LLM (or a local rule-based fallback parser) into a sequence of structured JSON actions. A custom physics and formation controller then guides the squad dynamically.
 
